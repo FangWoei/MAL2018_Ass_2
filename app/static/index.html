@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trail App - Profile</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Trail App</h1>
+      <button id="logout" type="button" hidden>Log out</button>
+    </header>
+
+    <main>
+      <p id="message" role="alert" hidden></p>
+
+      <section id="view-login">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label
+            >Email
+            <input
+              id="email"
+              type="email"
+              autocomplete="username"
+              maxlength="254"
+              required />
+          </label>
+          <label
+            >Password
+            <input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required />
+          </label>
+          <button type="submit">Log in</button>
+        </form>
+      </section>
+
+      <section id="view-create" hidden>
+        <h2>Create your profile</h2>
+        <p>Only a username is required. You can add more details later.</p>
+        <form id="create-form">
+          <label
+            >Username
+            <input id="c-username" maxlength="50" required />
+          </label>
+          <label
+            >First name
+            <input id="c-firstName" maxlength="50" />
+          </label>
+          <label
+            >Last name
+            <input id="c-lastName" maxlength="50" />
+          </label>
+          <button type="submit">Create profile</button>
+        </form>
+      </section>
+
+      <section id="view-profile" hidden>
+        <h2>My profile</h2>
+        <dl id="profile-details"></dl>
+        <div class="actions">
+          <button id="edit-btn" type="button">Edit</button>
+          <button id="delete-btn" type="button" class="danger">
+            Delete my profile
+          </button>
+        </div>
+      </section>
+
+      <section id="view-edit" hidden>
+        <h2>Edit profile</h2>
+        <form id="edit-form">
+          <label
+            >Username
+            <input id="e-username" maxlength="50" required />
+          </label>
+          <label
+            >First name
+            <input id="e-firstName" maxlength="50" />
+          </label>
+          <label
+            >Last name
+            <input id="e-lastName" maxlength="50" />
+          </label>
+          <label
+            >About me
+            <textarea id="e-aboutMe" rows="3" maxlength="500"></textarea>
+          </label>
+          <label
+            >Location
+            <input id="e-location" maxlength="100" />
+          </label>
+          <label
+            >Height (cm)
+            <input id="e-heightCm" type="number" min="100" max="299" step="1" />
+          </label>
+          <label
+            >Weight (kg)
+            <input id="e-weightKg" type="number" min="23" max="407" step="1" />
+          </label>
+          <label
+            >Unit preference
+            <select id="e-unitPreference">
+              <option value="">Not set</option>
+              <option>Metric</option>
+              <option>Imperial</option>
+            </select>
+          </label>
+          <label
+            >Preferred activity time
+            <select id="e-activityTimePreference">
+              <option value="">Not set</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button type="submit">Save</button>
+            <button id="cancel-edit" type="button" class="secondary">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

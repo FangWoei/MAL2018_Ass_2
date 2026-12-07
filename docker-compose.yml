@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: profileservice-db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD}
+    ports:
+      - "1434:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    image: fwoei/profileservice-api:1.0
+    build: .
+    container_name: profileservice-api
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: "1433"
+      DB_SA_PASSWORD: ${DB_SA_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "5000:5000"
+    restart: on-failure
+
+volumes:
+  sqldata:

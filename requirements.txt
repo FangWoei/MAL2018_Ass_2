@@ -1,0 +1,7 @@
+Flask
+flasgger
+pyodbc
+requests
+python-dotenv
+PyJWT
+gunicorn
